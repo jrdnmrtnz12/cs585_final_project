@@ -1,0 +1,4 @@
+trial_id,t_ns,event,frame_id,detail
+20261124-113956_adaptive_none_r1,10643750,scenario,,none
+20261124-113956_adaptive_none_r1,11465834,start,,profile=medium
+20261124-113956_adaptive_none_r1,20006572459,stop,,complete
