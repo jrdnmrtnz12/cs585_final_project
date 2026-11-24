@@ -25,7 +25,7 @@ import psutil
 from edge.adaptation.controller import AdaptiveController, FixedPolicy, WindowStats
 from edge.client.capture import FrameSource
 from edge.client.encoder import encode_frame
-from edge.client.netmon import GoodputEstimator, UdpProber
+from edge.client.netmon import GoodputEstimator, LossSmoother, UdpProber
 from edge.client.sender import CaptureLoop, HttpSender, LatestFrameSlot
 from edge.config import ExperimentConfig, Profile
 from edge.logging_utils import (EVENTS_COLUMNS, FRAMES_COLUMNS, NETMON_COLUMNS, RESOURCES_COLUMNS,
@@ -59,6 +59,7 @@ class ClientSession:
                                  trial_id, self.clock_ns)
         self.prober = UdpProber(server_host, exp.udp_port, exp.netmon.probe_hz,
                                 exp.netmon.probe_timeout_s, self.clock_ns)
+        self.loss = LossSmoother(exp.netmon.loss_window_s, exp.netmon.probe_hz, exp.controller.window_s)
         self.goodput = GoodputEstimator(exp.netmon.goodput_ewma_alpha, exp.netmon.min_transfer_ms)
         self._sender_thread = threading.Thread(target=self._sender_loop, name="sender", daemon=True)
 
@@ -129,13 +130,14 @@ class ClientSession:
         pm = self.prober.window(t_end, int(window_s * 1e9))
         self._base_rtt_ms = pm["rtt_ms_base"]  # type: ignore[assignment]
         gp = self.goodput.close_window()
+        loss = self.loss.add(pm["probes_sent"], pm["probes_lost"])  # type: ignore[arg-type]
         with self._recent_lock:
             recent, self._recent = list(self._recent), deque()
         lat = [r[0] for r in recent]
         srv = [r[1] for r in recent]
         inflight = self._inflight_capture_ns
         stats = WindowStats(
-            t_s=t_end / 1e9, rtt_ms=pm["rtt_ms_base"], loss_pct=pm["loss_pct"], goodput_mbps=gp,
+            t_s=t_end / 1e9, rtt_ms=pm["rtt_ms_base"], loss_pct=loss, goodput_mbps=gp,
             latency_ms_median=statistics.median(lat) if lat else None, n_responses=len(lat),
             server_ms=statistics.median(srv) if srv else None,
             oldest_inflight_ms=(t_end - inflight) / 1e6 if inflight is not None else None,
@@ -143,7 +145,7 @@ class ClientSession:
         before = self.policy.profile
         decision = self.policy.step(stats)
         self.netmon.write(t_ns=t_end, profile=before, rtt_ms_min=pm["rtt_ms_min"], rtt_ms_base=pm["rtt_ms_base"],
-                          rtt_ms_median=pm["rtt_ms_median"], loss_pct=pm["loss_pct"],
+                          rtt_ms_median=pm["rtt_ms_median"], loss_pct=pm["loss_pct"], loss_pct_smoothed=loss,
                           probes_sent=pm["probes_sent"], probes_lost=pm["probes_lost"], goodput_mbps_est=gp,
                           latency_ms_median=stats.latency_ms_median, n_responses=stats.n_responses,
                           server_ms_median=stats.server_ms, oldest_inflight_ms=stats.oldest_inflight_ms)

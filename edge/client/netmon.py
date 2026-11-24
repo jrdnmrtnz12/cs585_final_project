@@ -31,6 +31,27 @@ from edge import protocol as P
 BASE_RTT_HORIZON_S = 3.0
 
 
+class LossSmoother:
+    """Probe loss pooled over the last `horizon_s` of per-window counts.
+
+    A single 1 s window holds only about 20 probes, so ONE lost probe reads as 5%
+    loss and a 1% lossy link looks "bad" in about 18% of windows. Pooling the raw
+    counts gives a finer estimate. The value stays unknown (None) until at least
+    half the horizon's probes have been counted.
+    """
+
+    def __init__(self, horizon_s: float, probe_hz: float, window_s: float):
+        self._counts: deque[tuple[int, int]] = deque(maxlen=max(1, round(horizon_s / window_s)))
+        self.min_probes = 0.5 * probe_hz * window_s * self._counts.maxlen  # type: ignore[operator]
+
+    def add(self, sent: int, lost: int) -> float | None:
+        self._counts.append((sent, lost))
+        total = sum(s for s, _ in self._counts)
+        if total == 0 or total < self.min_probes:
+            return None
+        return 100.0 * sum(n for _, n in self._counts) / total
+
+
 class UdpProber:
     def __init__(self, host: str, port: int, probe_hz: float = 20.0, timeout_s: float = 1.0,
                  clock_ns: Callable[[], int] = time.monotonic_ns):

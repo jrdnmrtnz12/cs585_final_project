@@ -5,9 +5,16 @@
 # loss_pct   : random packet loss on the uplink
 # rate_mbit  : uplink rate cap; null means uncapped
 #
-# PROVISIONAL. Set rate caps from MEASURED profile bitrates (docs/spec.md, Part 1 #4):
+# PROVISIONAL until the pilot. Rate caps come from MEASURED profile bitrates on the test
+# video (analysis/accuracy_offline.py --every-n 30, 120 frames):
+#   Low 0.40, Medium 3.58, High 27.82 Mbit/s
 #   moderate cap: between the Medium and High profile bitrates
 #   poor cap:     between the Low and Medium profile bitrates
+# and from frame transfer time, 8 * bytes / rate, against the 300 ms target. One frame takes:
+#   at 5 Mbit/s: Medium 72 ms (fits), High 371 ms (misses)
+#   at 1 Mbit/s: Low 81 ms (fits), Medium 358 ms (misses)
+# The earlier caps (10 and 2) left High at 185 ms and Medium at 179 ms, so they might not
+# have separated the profiles. Transfer time ignores loss and TCP effects.
 # Every scenario must be verified with netem/verify.sh before it is used.
 
 scenarios:
@@ -18,11 +25,11 @@ scenarios:
   moderate:
     delay_ms: 30
     loss_pct: 1
-    rate_mbit: 10
+    rate_mbit: 5
   poor:
     delay_ms: 80
     loss_pct: 3
-    rate_mbit: 2
+    rate_mbit: 1
 
 # Time-varying schedules. Each step's scenario holds until the next step.
 schedules:

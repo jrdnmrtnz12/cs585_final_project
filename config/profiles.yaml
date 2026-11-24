@@ -5,9 +5,9 @@
 # (edge/client/encoder.py).
 #
 # est_bytes seeds the adaptive controller's per-profile frame-size estimate
-# until real frames have been sent at that profile. PROVISIONAL: replace with
-# the mean_jpeg_bytes column from analysis/accuracy_offline.py run on the real
-# test video.
+# until real frames have been sent at that profile. Measured: mean_jpeg_bytes from
+# analysis/accuracy_offline.py on the test video (--every-n 30, 120 frames), rounded.
+# Screen-captured frames may differ slightly; recheck in the pilot.
 
 order: [low, medium, high]   # adaptive ladder, lowest to highest
 
@@ -17,16 +17,16 @@ profiles:
     height: 180
     jpeg_quality: 45
     fps: 5
-    est_bytes: 6000
+    est_bytes: 10100
   medium:
     width: 640
     height: 360
     jpeg_quality: 70
     fps: 10
-    est_bytes: 25000
+    est_bytes: 44800
   high:
     width: 1280
     height: 720
     jpeg_quality: 90
     fps: 15
-    est_bytes: 120000
+    est_bytes: 231800

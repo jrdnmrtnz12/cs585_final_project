@@ -114,6 +114,7 @@ Cooldown 2 s after a change. A downgrade within 3 s of an upgrade = failed probe
 upgrade cooldown doubles (max 16 s), resets after an upgrade that holds.
 No data -> hold.
 ```
+Loss is pooled over 5 s (`netmon.loss_window_s`): one 1 s window holds 20 probes, so one lost probe would read as 5%.
 `T` (target, placeholder 300 ms), `LOSS_HI`, and `LOSS_LO` are **provisional until the pilot**. Base T on the
 latency bounds in Chen et al. 2017, then check it: High must meet T under Good and miss it under Poor.
 `use_loss_signal: false` is the ablation that tests the proposal's claim that RTT + loss beats bandwidth alone.
@@ -128,7 +129,7 @@ Every switch is logged (`switches.csv`) with its inputs and reason. This is appl
 - Every scenario sets delay, loss, and rate explicitly ("uncapped" = 1000 mbit), so `tc qdisc change` never inherits
   options from the previous scenario.
 - `--dry-run` prints the commands. `run_trial.py` always resets in `finally` (Ctrl-C/SIGTERM included).
-- Starting values: Good 0/0/uncapped · Moderate 30 ms / 1% / cap · Poor 80 ms / 3% / cap.
+- Starting values: Good 0/0/uncapped · Moderate 30 ms / 1% / 5 Mbit/s · Poor 80 ms / 3% / 1 Mbit/s.
 - **Calibration rule:** run `analysis/accuracy_offline.py` on the real video and read `bitrate_mbps_at_fps`.
   The Moderate cap goes between the Medium and High bitrates. The Poor cap goes between the Low and Medium bitrates.
 - **Verify every scenario** with `netem/verify.sh` (200 pings + 15 s iperf3 uplink). Never assume tc did what we asked.

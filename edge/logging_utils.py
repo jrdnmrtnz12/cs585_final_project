@@ -28,6 +28,7 @@ NETMON_COLUMNS = (
     "trial_id", "t_ns", "profile",
     "rtt_ms_min", "rtt_ms_base", "rtt_ms_median", "loss_pct", "probes_sent", "probes_lost",
     "goodput_mbps_est", "latency_ms_median", "n_responses", "server_ms_median", "oldest_inflight_ms",
+    "loss_pct_smoothed",  # pooled over netmon.loss_window_s: the loss value the controller uses
 )
 
 SWITCHES_COLUMNS = (

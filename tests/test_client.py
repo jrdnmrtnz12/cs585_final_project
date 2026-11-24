@@ -4,8 +4,9 @@ from __future__ import annotations
 import time
 
 import numpy as np
+import pytest
 
-from edge.client.netmon import GoodputEstimator, UdpProber
+from edge.client.netmon import GoodputEstimator, LossSmoother, UdpProber
 from edge.client.sender import LatestFrameSlot, SlotItem
 from edge.server.udp_echo import UdpEcho
 
@@ -50,6 +51,19 @@ def test_goodput_unknown_when_transfers_too_fast():
 
 def test_goodput_needs_base_rtt():
     assert GoodputEstimator().add(10_000, 50, 5, None) is None
+
+
+def test_loss_smoother_pools_counts_and_forgets_old_windows():
+    s = LossSmoother(horizon_s=5, probe_hz=20, window_s=1)
+    assert s.add(0, 0) is None and s.add(20, 1) is None and s.add(20, 0) is None  # 40 < 50 probes: unknown
+    assert s.add(20, 0) == pytest.approx(100 / 60)
+    assert s.add(20, 0) == pytest.approx(1.25)      # one lost probe no longer reads as 5%
+    for _ in range(5):
+        last = s.add(20, 0)
+    assert last == 0.0                               # the loss has aged out
+    for _ in range(5):
+        last = s.add(20, 2)
+    assert last == pytest.approx(10.0)               # sustained loss is still visible
 
 
 def test_prober_measures_rtt_and_no_loss_on_loopback():

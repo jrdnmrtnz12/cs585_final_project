@@ -92,7 +92,7 @@ class ControllerConfig:
     cooldown_s: float = 2.0
     max_cooldown_s: float = 16.0
     loss_hi_pct: float = 2.0
-    loss_lo_pct: float = 0.5
+    loss_lo_pct: float = 1.5
     use_loss_signal: bool = True
     start_profile: str = "medium"
     size_ewma_alpha: float = 0.2
@@ -110,12 +110,14 @@ class ControllerConfig:
 class NetmonConfig:
     probe_hz: float = 20.0
     probe_timeout_s: float = 1.0
+    loss_window_s: float = 5.0
     goodput_ewma_alpha: float = 0.3
     min_transfer_ms: float = 5.0
 
     def validate(self) -> None:
         _require(0 < self.probe_hz <= 200, "netmon.probe_hz must be in (0, 200]")
         _require(self.probe_timeout_s > 0, "netmon.probe_timeout_s must be positive")
+        _require(self.loss_window_s > 0, "netmon.loss_window_s must be positive")
         _require(0 < self.goodput_ewma_alpha <= 1, "netmon.goodput_ewma_alpha must be in (0, 1]")
 
 

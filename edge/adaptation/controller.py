@@ -44,7 +44,7 @@ from edge.config import ControllerConfig
 class WindowStats:
     t_s: float                         # monotonic seconds since trial start (end of window)
     rtt_ms: float | None = None        # base RTT: minimum probe RTT (propagation + added delay)
-    loss_pct: float | None = None      # UDP probe loss in the window
+    loss_pct: float | None = None      # UDP probe loss, pooled over netmon.loss_window_s
     goodput_mbps: float | None = None  # observed upload goodput (None = unknown / not the bottleneck)
     latency_ms_median: float | None = None
     n_responses: int = 0
