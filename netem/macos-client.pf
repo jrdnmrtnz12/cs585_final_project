@@ -1,0 +1,7 @@
+# Initial macOS validation only. Load into com.apple/cs585, not the main ruleset.
+# Client egress to the current server; responses are not shaped.
+# Include ICMP and iperf3 TCP traffic for independent validation.
+# Update interface/server if the network changes. Pipe 585 is reserved for this test.
+dummynet out on en0 inet proto tcp from any to 10.88.209.157 port { 8000, 5201 } pipe 585
+dummynet out on en0 inet proto udp from any to 10.88.209.157 port 9000 pipe 585
+dummynet out on en0 inet proto icmp from any to 10.88.209.157 pipe 585

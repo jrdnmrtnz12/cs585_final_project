@@ -23,7 +23,18 @@ trap cleanup EXIT INT TERM
 "$REPO_ROOT/netem/netem.sh" show > "$OUT/tc_show_before.txt"
 
 echo "== ping (200 probes) =="
-sudo ping -c 200 -i 0.05 "$SERVER_IP" | tee "$OUT/ping.txt" | tail -3
+# Linux ping exits 1 when replies are missing, which is expected in loss scenarios.
+# Preserve failures such as an invalid interface/permission error (exit 2).
+if sudo ping -c 200 -i 0.05 "$SERVER_IP" > "$OUT/ping.txt" 2>&1; then
+  :
+else
+  ping_rc=$?
+  if [[ "$ping_rc" -ne 1 ]]; then
+    cat "$OUT/ping.txt" >&2
+    exit "$ping_rc"
+  fi
+fi
+tail -3 "$OUT/ping.txt"
 
 echo "== iperf3 uplink (15 s) =="
 iperf3 -c "$SERVER_IP" -t 15 -J > "$OUT/iperf3_uplink.json" || echo "iperf3 failed (is 'iperf3 -s' running on the server?)"
