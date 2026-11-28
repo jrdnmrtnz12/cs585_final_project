@@ -1,0 +1,2 @@
+trial_id,t_ns,from_profile,to_profile,reason,rtt_ms,loss_pct,goodput_mbps,latency_ms_median,predicted_ms
+20261128-112958_adaptive_dynamic_r2,18000070231,medium,high,probe,1.142,0.000,,43.578,
