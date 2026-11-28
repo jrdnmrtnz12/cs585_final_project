@@ -1,0 +1,5 @@
+trial_id,t_ns,event,frame_id,detail
+20261128-141715_fixed_low_moderate_r3,12966489,scenario,,moderate
+20261128-141715_fixed_low_moderate_r3,13649081,start,,profile=low
+20261128-141715_fixed_low_moderate_r3,413511775,superseded,2,
+20261128-141715_fixed_low_moderate_r3,60000417499,stop,,complete

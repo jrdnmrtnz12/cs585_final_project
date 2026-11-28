@@ -1,0 +1,2 @@
+trial_id,t_ns,from_profile,to_profile,reason,rtt_ms,loss_pct,goodput_mbps,latency_ms_median,predicted_ms
+20261128-134948_adaptive_poor_r1,1000085716,medium,low,stall,82.262,,,,

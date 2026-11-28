@@ -1,0 +1,4 @@
+trial_id,t_ns,from_profile,to_profile,reason,rtt_ms,loss_pct,goodput_mbps,latency_ms_median,predicted_ms
+20261128-135351_adaptive_moderate_r1,1000073064,medium,low,latency,31.664,,,347.137,
+20261128-135351_adaptive_moderate_r1,12000083669,low,medium,predicted_ok,31.779,0.000,4.034,89.017,145.917
+20261128-135351_adaptive_moderate_r1,15000071708,medium,low,latency,31.533,1.000,1.983,329.794,234.330
