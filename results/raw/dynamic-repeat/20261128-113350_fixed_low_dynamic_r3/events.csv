@@ -1,0 +1,7 @@
+trial_id,t_ns,event,frame_id,detail
+20261128-113350_fixed_low_dynamic_r3,12894857,scenario,,good
+20261128-113350_fixed_low_dynamic_r3,13717537,start,,profile=low
+20261128-113350_fixed_low_dynamic_r3,20062529737,scenario_change,,poor;requested_ns=20003780318
+20261128-113350_fixed_low_dynamic_r3,40063059895,scenario_change,,moderate;requested_ns=40004500072
+20261128-113350_fixed_low_dynamic_r3,60069350348,scenario_change,,good;requested_ns=60007573622
+20261128-113350_fixed_low_dynamic_r3,80010050197,stop,,complete
