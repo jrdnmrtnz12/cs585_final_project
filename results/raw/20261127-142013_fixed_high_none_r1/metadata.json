@@ -1,0 +1,135 @@
+{
+  "trial_id": "20261127-142013_fixed_high_none_r1",
+  "label": "dev",
+  "strategy": "fixed_high",
+  "scenario": "none",
+  "rep": 1,
+  "started_at": "2026-11-27T21:20:13.767328+00:00",
+  "duration_s": 20.0,
+  "warmup_s": 5.0,
+  "target_ms": 300,
+  "stale_ms": 600.0,
+  "source": {
+    "kind": "synthetic",
+    "video_path": null,
+    "monitor": 1,
+    "region": null
+  },
+  "server": {
+    "base_url": "http://192.168.8.131:8000",
+    "health": {
+      "status": "ok",
+      "detector": "yolo:yolo11n.pt",
+      "mock": false,
+      "device": "mps",
+      "imgsz": 640,
+      "conf": 0.25,
+      "weights": "/Users/andresandrade/CS585/FInal_Project/cs585_final_project/models/yolo11n.pt",
+      "library_version": "ultralytics 8.4.211"
+    }
+  },
+  "config": {
+    "profiles": {
+      "low": {
+        "name": "low",
+        "width": 320,
+        "height": 180,
+        "jpeg_quality": 45,
+        "fps": 5,
+        "est_bytes": 10100
+      },
+      "medium": {
+        "name": "medium",
+        "width": 640,
+        "height": 360,
+        "jpeg_quality": 70,
+        "fps": 10,
+        "est_bytes": 44800
+      },
+      "high": {
+        "name": "high",
+        "width": 1280,
+        "height": 720,
+        "jpeg_quality": 90,
+        "fps": 15,
+        "est_bytes": 231800
+      }
+    },
+    "ladder": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "scenario": null,
+    "scenario_values": null,
+    "controller": {
+      "target_ms": 300,
+      "stale_factor": 2.0,
+      "window_s": 1.0,
+      "upgrade_margin": 0.7,
+      "upgrade_windows": 3,
+      "cooldown_s": 2.0,
+      "max_cooldown_s": 16.0,
+      "loss_hi_pct": 2.0,
+      "loss_lo_pct": 1.5,
+      "use_loss_signal": true,
+      "start_profile": "medium",
+      "size_ewma_alpha": 0.2
+    },
+    "netmon": {
+      "probe_hz": 20,
+      "probe_timeout_s": 1.0,
+      "loss_window_s": 5.0,
+      "goodput_ewma_alpha": 0.3,
+      "min_transfer_ms": 5.0
+    }
+  },
+  "host": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "packages": {
+      "numpy": "2.5.4",
+      "opencv-python": "5.0.0.93",
+      "httpx": "0.28.1",
+      "mss": "10.2.0",
+      "pydantic": "2.14.3",
+      "psutil": "7.2.2",
+      "pyyaml": "6.0.3"
+    }
+  },
+  "git": {
+    "commit": "58a0a905a40f0d5bc73f619c0a9122981adcb593",
+    "dirty": false
+  },
+  "server_resources": {
+    "n_samples": 300,
+    "cpu_pct_mean": 2.505666666666667,
+    "cpu_pct_max": 35.2,
+    "rss_mb_max": 100.646912
+  },
+  "netem": {
+    "enabled": false,
+    "dry_run": false,
+    "interface": null,
+    "commands": []
+  },
+  "result": {
+    "status": "complete",
+    "duration_s": 20.0,
+    "captured": 129,
+    "capture_error": null,
+    "sent": 107,
+    "ok": 107,
+    "timeout": 0,
+    "http_error": 0,
+    "conn_error": 0,
+    "superseded": 21
+  },
+  "finished_at": "2026-11-27T21:25:31.127441+00:00",
+  "completeness": {
+    "ok": false,
+    "frames_rows": 107,
+    "netmon_rows": 9,
+    "expected_windows": 20
+  }
+}

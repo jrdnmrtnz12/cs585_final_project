@@ -1,0 +1,17 @@
+trial_id,t_ns,event,frame_id,detail
+20261127-154540_fixed_high_none_r1,12752641,scenario,,none
+20261127-154540_fixed_high_none_r1,13424168,start,,profile=high
+20261127-154540_fixed_high_none_r1,146620076,superseded,2,
+20261127-154540_fixed_high_none_r1,213288724,superseded,3,
+20261127-154540_fixed_high_none_r1,279954193,superseded,4,
+20261127-154540_fixed_high_none_r1,346620892,superseded,5,
+20261127-154540_fixed_high_none_r1,413288560,superseded,6,
+20261127-154540_fixed_high_none_r1,479954959,superseded,7,
+20261127-154540_fixed_high_none_r1,546620318,superseded,8,
+20261127-154540_fixed_high_none_r1,613287927,superseded,9,
+20261127-154540_fixed_high_none_r1,679954355,superseded,10,
+20261127-154540_fixed_high_none_r1,746620634,superseded,11,
+20261127-154540_fixed_high_none_r1,813287262,superseded,12,
+20261127-154540_fixed_high_none_r1,879950871,superseded,13,
+20261127-154540_fixed_high_none_r1,946621110,superseded,14,
+20261127-154540_fixed_high_none_r1,20000403723,stop,,complete

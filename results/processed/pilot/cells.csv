@@ -1,0 +1,4 @@
+strategy,scenario,n_trials,latency_p50_ms_mean,latency_p50_ms_ci95,latency_p95_ms_mean,latency_p95_ms_ci95,pct_meet_target_mean,pct_meet_target_ci95,eff_fps_mean,eff_fps_ci95,uplink_payload_mbps_mean,uplink_payload_mbps_ci95,switches_mean,switches_ci95
+adaptive,poor,1,239.878,,411.96339999999975,,64.98054474708171,,4.672727272727273,,0.2149090909090909,,1.0,
+fixed_high,poor,1,2140.233,,3717.1844999999994,,0.0,,0.41818181818181815,,0.6791738181818182,,0.0,
+fixed_low,poor,1,189.082,,394.48204999999996,,85.87786259541984,,4.763636363636364,,0.23855767272727274,,0.0,
