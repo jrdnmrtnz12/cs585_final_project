@@ -1,6 +1,0 @@
-trial_id,t_ns,from_profile,to_profile,reason,rtt_ms,loss_pct,goodput_mbps,latency_ms_median,predicted_ms
-20261128-133044_adaptive_dynamic_r1,9000080865,medium,high,predicted_ok,1.254,0.000,45.594,45.188,67.354
-20261128-133044_adaptive_dynamic_r1,21000066247,high,medium,stall,1.286,0.000,105.955,224.741,51.054
-20261128-133044_adaptive_dynamic_r1,24000274043,medium,low,latency+stall+loss,82.428,12.000,36.871,541.411,124.188
-20261128-133044_adaptive_dynamic_r1,69002471197,low,medium,predicted_ok,1.240,0.000,6.114,40.236,80.830
-20261128-133044_adaptive_dynamic_r1,72000070779,medium,high,predicted_ok,1.478,0.000,12.072,107.364,170.298
