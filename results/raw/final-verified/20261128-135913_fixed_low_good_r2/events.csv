@@ -1,0 +1,4 @@
+trial_id,t_ns,event,frame_id,detail
+20261128-135913_fixed_low_good_r2,13376676,scenario,,good
+20261128-135913_fixed_low_good_r2,14041428,start,,profile=low
+20261128-135913_fixed_low_good_r2,60000407480,stop,,complete

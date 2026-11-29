@@ -1,0 +1,155 @@
+{
+  "trial_id": "20261128-134948_adaptive_poor_r1",
+  "label": "final",
+  "strategy": "adaptive",
+  "scenario": "poor",
+  "rep": 1,
+  "started_at": "2026-11-28T20:50:12.572377+00:00",
+  "duration_s": 60.0,
+  "warmup_s": 5.0,
+  "target_ms": 300,
+  "stale_ms": 600.0,
+  "source": {
+    "kind": "screen",
+    "video_path": null,
+    "monitor": 1,
+    "region": null
+  },
+  "server": {
+    "base_url": "http://192.168.8.131:8000",
+    "health": {
+      "status": "ok",
+      "detector": "yolo:yolo11n.pt",
+      "mock": false,
+      "device": "mps",
+      "imgsz": 640,
+      "conf": 0.25,
+      "weights": "/Users/andresandrade/CS585/FInal_Project/cs585_final_project/models/yolo11n.pt",
+      "library_version": "ultralytics 8.4.211"
+    }
+  },
+  "config": {
+    "profiles": {
+      "low": {
+        "name": "low",
+        "width": 320,
+        "height": 180,
+        "jpeg_quality": 45,
+        "fps": 5,
+        "est_bytes": 10100
+      },
+      "medium": {
+        "name": "medium",
+        "width": 640,
+        "height": 360,
+        "jpeg_quality": 70,
+        "fps": 10,
+        "est_bytes": 44800
+      },
+      "high": {
+        "name": "high",
+        "width": 1280,
+        "height": 720,
+        "jpeg_quality": 90,
+        "fps": 15,
+        "est_bytes": 231800
+      }
+    },
+    "ladder": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "scenario": {
+      "name": "poor",
+      "delay_ms": 80,
+      "loss_pct": 3,
+      "rate_mbit": 1
+    },
+    "scenario_values": null,
+    "controller": {
+      "target_ms": 300,
+      "stale_factor": 2.0,
+      "window_s": 1.0,
+      "upgrade_margin": 0.7,
+      "upgrade_windows": 3,
+      "cooldown_s": 2.0,
+      "max_cooldown_s": 16.0,
+      "loss_hi_pct": 2.0,
+      "loss_lo_pct": 1.5,
+      "use_loss_signal": true,
+      "start_profile": "medium",
+      "size_ewma_alpha": 0.2
+    },
+    "netmon": {
+      "probe_hz": 20,
+      "probe_timeout_s": 1.0,
+      "loss_window_s": 5.0,
+      "goodput_ewma_alpha": 0.3,
+      "min_transfer_ms": 5.0
+    }
+  },
+  "host": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "packages": {
+      "numpy": "2.5.4",
+      "opencv-python": "5.0.0.93",
+      "httpx": "0.28.1",
+      "mss": "10.2.0",
+      "pydantic": "2.14.3",
+      "psutil": "7.2.2",
+      "pyyaml": "6.0.3"
+    }
+  },
+  "git": {
+    "commit": "d9a07e60213fd4da8ad93dc4099d2f579ce7a8e5",
+    "dirty": true
+  },
+  "server_resources": {
+    "n_samples": 60,
+    "cpu_pct_mean": 8.143333333333334,
+    "cpu_pct_max": 13.8,
+    "rss_mb_max": 90.43968
+  },
+  "netem": {
+    "enabled": true,
+    "dry_run": false,
+    "interface": "wlx7419f817dfca",
+    "commands": [
+      {
+        "at": "2026-11-28T20:50:12.663020+00:00",
+        "cmd": "apply poor",
+        "stdout": "+ tc qdisc del dev wlx7419f817dfca root   (errors ignored)\n+ tc qdisc add dev wlx7419f817dfca root handle 1: prio bands 3 priomap 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n+ tc qdisc add dev wlx7419f817dfca parent 1:3 handle 30: netem delay 80ms loss 3% rate 1mbit limit 1000\n+ tc filter add dev wlx7419f817dfca parent 1: protocol ip prio 1 u32 match ip dst 192.168.8.131/32 flowid 1:3\n",
+        "stderr": "",
+        "rc": "0"
+      },
+      {
+        "at": "2026-11-28T20:51:13.044720+00:00",
+        "cmd": "reset",
+        "stdout": "+ tc qdisc del dev wlx7419f817dfca root   (errors ignored)\n",
+        "stderr": "",
+        "rc": "0"
+      }
+    ]
+  },
+  "result": {
+    "status": "complete",
+    "duration_s": 60.0,
+    "captured": 305,
+    "capture_error": null,
+    "sent": 198,
+    "ok": 198,
+    "timeout": 0,
+    "http_error": 0,
+    "conn_error": 0,
+    "superseded": 106
+  },
+  "finished_at": "2026-11-28T20:51:13.208053+00:00",
+  "completeness": {
+    "ok": true,
+    "frames_rows": 198,
+    "netmon_rows": 60,
+    "expected_windows": 60
+  }
+}

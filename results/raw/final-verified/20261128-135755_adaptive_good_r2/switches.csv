@@ -1,0 +1,6 @@
+trial_id,t_ns,from_profile,to_profile,reason,rtt_ms,loss_pct,goodput_mbps,latency_ms_median,predicted_ms
+20261128-135755_adaptive_good_r2,7000068989,medium,high,predicted_ok,1.399,0.000,33.650,83.373,81.003
+20261128-135755_adaptive_good_r2,26000071657,high,medium,stall,1.385,0.000,171.369,52.355,36.225
+20261128-135755_adaptive_good_r2,34000068167,medium,high,predicted_ok,1.253,0.000,16.600,85.278,142.193
+20261128-135755_adaptive_good_r2,42000071377,high,medium,stall,1.276,0.000,129.968,96.037,45.532
+20261128-135755_adaptive_good_r2,55000071949,medium,high,predicted_ok,1.317,0.000,42.067,43.843,68.218
