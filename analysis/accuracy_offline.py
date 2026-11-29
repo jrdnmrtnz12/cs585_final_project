@@ -130,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="") as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")
         w.writerow(["profile", "n_frames", "ref_boxes", "tp", "fp", "fn", "precision", "recall", "f1",
                     "mean_jpeg_bytes", "bitrate_mbps_at_fps", "metric_note"])
         for name in order:

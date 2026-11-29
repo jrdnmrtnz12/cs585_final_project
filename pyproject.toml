@@ -19,7 +19,7 @@ dependencies = [
 [project.optional-dependencies]
 server = ["fastapi", "uvicorn[standard]", "ultralytics"]
 client = ["httpx", "mss"]
-analysis = ["pandas"]
+analysis = ["pandas", "matplotlib"]
 dev = ["pytest", "fastapi", "uvicorn[standard]", "httpx", "mss", "pandas"]
 
 [tool.setuptools.packages.find]
