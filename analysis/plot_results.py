@@ -40,6 +40,7 @@ def plot_metric(cells: pd.DataFrame, metric: str, title: str, ylabel: str, out: 
     width = 0.24
 
     fig, ax = plt.subplots(figsize=(8, 5))
+    value_format = "%.3f" if metric == "accuracy_est" else "%.1f"
 
     for index, strategy in enumerate(STRATEGIES):
         rows = cells[cells["strategy"] == strategy].set_index("scenario")
@@ -65,7 +66,7 @@ def plot_metric(cells: pd.DataFrame, metric: str, title: str, ylabel: str, out: 
             yerr=np.nan_to_num(errors, nan=0.0),
             capsize=4,
         )
-        ax.bar_label(bars, fmt="%.1f", padding=3, fontsize=8)
+        ax.bar_label(bars, fmt=value_format, padding=3, fontsize=8)
 
     ax.set_title(title)
     ax.set_ylabel(ylabel)
@@ -78,7 +79,9 @@ def plot_metric(cells: pd.DataFrame, metric: str, title: str, ylabel: str, out: 
             linewidth=1.2,
             label="300 ms target",
         )
- 
+
+    if metric == "accuracy_est":
+        ax.set_ylim(0, 1.05)
     ax.legend()
     ax.grid(axis="y", alpha=0.25)
     fig.tight_layout()
