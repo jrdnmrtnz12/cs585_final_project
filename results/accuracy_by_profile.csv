@@ -1,0 +1,4 @@
+profile,n_frames,ref_boxes,tp,fp,fn,precision,recall,f1,mean_jpeg_bytes,bitrate_mbps_at_fps,metric_note
+low,120,1562,938,72,624,0.9287,0.6005,0.7294,10124,0.405,agreement_with_fullres_reference
+medium,120,1562,1410,72,152,0.9514,0.9027,0.9264,44867,3.589,agreement_with_fullres_reference
+high,120,1562,1524,51,38,0.9676,0.9757,0.9716,232241,27.869,agreement_with_fullres_reference

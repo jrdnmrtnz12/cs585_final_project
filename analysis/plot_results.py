@@ -30,6 +30,7 @@ METRICS = {
     "pct_meet_target": ("Frames meeting latency target", "Frames meeting target (%)"),
     "eff_fps": ("Effective processing rate", "Effective FPS"),
     "uplink_payload_mbps": ("Application uplink payload", "Payload rate (Mbit/s)"),
+    "accuracy_est": ("Estimated detection quality", "Agreement with full-resolution reference (F1)"),
 }
 
 
